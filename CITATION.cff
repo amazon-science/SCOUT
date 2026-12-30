@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "SCOUT: On the Off-Policy Teacher in On-Policy Distillation"
+license: CC-BY-NC-4.0
+authors:
+  - family-names: Huang
+    given-names: Langlin
+  - family-names: Liu
+    given-names: Hao
+  - family-names: Goswami
+    given-names: Mononito
+  - family-names: Li
+    given-names: Xinyu
+  - family-names: Jana
+    given-names: Prithwish
+  - family-names: Kanakaris
+    given-names: Nikos
+  - family-names: Blöbaum
+    given-names: Patrick
+  - family-names: Jain
+    given-names: Purak
+preferred-citation:
+  type: conference-paper
+  title: "On the Off-Policy Teacher in On-Policy Distillation"
+  authors:
+    - family-names: Huang
+      given-names: Langlin
+    - family-names: Liu
+      given-names: Hao
+    - family-names: Goswami
+      given-names: Mononito
+    - family-names: Li
+      given-names: Xinyu
+    - family-names: Jana
+      given-names: Prithwish
+    - family-names: Kanakaris
+      given-names: Nikos
+    - family-names: Blöbaum
+      given-names: Patrick
+    - family-names: Jain
+      given-names: Purak
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  year: 2027
+  identifiers:
+    - type: other
+      value: "arXiv:2609.38360"
+      description: arXiv preprint
+  url: "https://arxiv.org/abs/2609.38360"

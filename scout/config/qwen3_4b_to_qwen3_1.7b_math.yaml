@@ -1,0 +1,32 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Paper Table 1 (math): Qwen3-4B-Instruct-2507 -> Qwen3-1.7B on OpenR1-Math-46K-8192.
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - scout
+  - _self_
+
+data:
+  apply_chat_template_kwargs:
+    enable_thinking: false
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-1.7B
+  actor:
+    optim:
+      lr: 5e-6
+
+distillation:
+  teacher_models:
+    teacher_model:
+      model_path: Qwen/Qwen3-4B-Instruct-2507
+
+scout:
+  teacher_lr: 5e-6
+
+trainer:
+  experiment_name: qwen3_4b_to_qwen3_1.7b_math

@@ -1,0 +1,64 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# The Qwen3-8B-DAPO teacher of paper Table 2: Qwen3-8B trained with verl's GRPO on DAPO-Math-17k, graded by verl's
+# default boxed-answer reward, with the same prompt and response lengths as SCOUT. It trains with verl's own GRPO
+# trainer through ENTRY=scout.grpo, not scout.main.
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  train_files: data/dapo_math.parquet
+  val_files: data/aime2024.parquet
+  train_batch_size: 64
+  max_prompt_length: 1024
+  max_response_length: 16384
+  filter_overlong_prompts: true
+  shuffle: false
+  apply_chat_template_kwargs:
+    enable_thinking: false
+
+algorithm:
+  adv_estimator: grpo
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-8B
+  actor:
+    ppo_mini_batch_size: 64
+    use_dynamic_bsz: true
+    # With sequence parallelism 2 the per-GPU budget covers one max_prompt_length + max_response_length sequence.
+    ppo_max_token_len_per_gpu: 8704
+    ulysses_sequence_parallel_size: 2
+    optim:
+      lr: 1e-6
+    fsdp_config:
+      param_offload: true
+      optimizer_offload: true
+  rollout:
+    name: vllm
+    n: 8
+    tensor_model_parallel_size: 2
+    gpu_memory_utilization: 0.6
+    max_model_len: 17409  # max_prompt_length + max_response_length + 1
+    log_prob_max_token_len_per_gpu: ${actor_rollout_ref.actor.ppo_max_token_len_per_gpu}
+    val_kwargs:
+      n: 4
+      temperature: 0.6
+      top_p: 0.95
+      do_sample: true
+
+trainer:
+  project_name: scout
+  experiment_name: qwen3_8b_dapo_teacher_grpo
+  logger: ["console"]
+  nnodes: 2
+  n_gpus_per_node: 8
+  total_epochs: 1
+  test_freq: 25
+  save_freq: 25
+  max_actor_ckpt_to_keep: 3

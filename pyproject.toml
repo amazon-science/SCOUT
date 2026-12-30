@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scout"
+version = "0.1.0"
+description = "SCOUT: Student-COnditioned Updates of the Teacher for on-policy distillation"
+requires-python = ">=3.10"
+license = "CC-BY-NC-4.0"
+
+[tool.setuptools.packages.find]
+include = ["scout*"]
+
+[tool.setuptools.package-data]
+scout = ["config/*.yaml"]

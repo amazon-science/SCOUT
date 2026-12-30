@@ -1,0 +1,13 @@
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+The SCOUT code in this repository is licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC-BY-NC-4.0, see LICENSE), except for the third-party code below, which keeps its own
+license.
+
+This product includes software developed by the verl project (https://github.com/verl-project/verl), vendored
+under third_party/verl/ and licensed under the Apache License, Version 2.0 (third_party/verl/LICENSE). Our
+modifications to it, listed in third_party/verl/PATCHES.md and marked in each modified file, are licensed under the
+Apache License, Version 2.0 as well.
+
+scout/eval/evalscope_math_parser.py is copied from EvalScope v1.2.0 (https://github.com/modelscope/evalscope),
+licensed under the Apache License, Version 2.0 (a copy is in third_party/verl/LICENSE).

@@ -1,0 +1,40 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Paper Table 1 (code): Qwen3-4B-Instruct-2507 -> Qwen3-1.7B on TACO-Verified (Table 7: 3 epochs, 1536-token prompts).
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - scout
+  - _self_
+
+data:
+  train_files: data/taco.parquet
+  val_files: data/taco_val.parquet
+  max_prompt_length: 1536
+  apply_chat_template_kwargs:
+    enable_thinking: false
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-1.7B
+  actor:
+    optim:
+      lr: 5e-6
+    ppo_max_token_len_per_gpu: 8960
+  rollout:
+    max_model_len: 17921  # max_prompt_length + max_response_length + 1
+
+distillation:
+  nnodes: 2
+  teacher_models:
+    teacher_model:
+      model_path: Qwen/Qwen3-4B-Instruct-2507
+
+scout:
+  teacher_lr: 5e-6
+
+trainer:
+  total_epochs: 3
+  experiment_name: qwen3_4b_to_qwen3_1.7b_code

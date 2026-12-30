@@ -1,0 +1,14 @@
+# Lint and format config for SCOUT; third_party/verl is vendored and keeps its own configuration.
+#   uvx ruff@0.12.2 check . && uvx ruff@0.12.2 format --check .
+line-length = 120
+target-version = "py310"
+extend-exclude = ["third_party"]
+
+[lint]
+select = ["E", "F", "UP", "B", "I", "G"]
+
+[lint.per-file-ignores]
+"scout/config.py" = ["UP045"]  # OmegaConf needs Optional[...] on dataclass fields
+
+[lint.isort]
+known-first-party = ["scout", "verl"]

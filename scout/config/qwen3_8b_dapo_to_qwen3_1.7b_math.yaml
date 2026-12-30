@@ -1,0 +1,31 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Paper Table 2: Qwen3-8B-DAPO -> Qwen3-1.7B. The teacher is Qwen3-8B trained with GRPO on DAPO-Math-17k (see README);
+# it is not distributed, so pass its path with distillation.teacher_models.teacher_model.model_path=...
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - scout
+  - _self_
+
+data:
+  apply_chat_template_kwargs:
+    enable_thinking: false
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-1.7B
+  actor:
+    optim:
+      lr: 3e-6
+
+distillation:
+  nnodes: 2
+
+scout:
+  teacher_lr: 5e-6
+
+trainer:
+  experiment_name: qwen3_8b_dapo_to_qwen3_1.7b_math

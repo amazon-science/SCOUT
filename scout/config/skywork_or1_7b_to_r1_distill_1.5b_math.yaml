@@ -1,0 +1,35 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Paper Table 3: Skywork-OR1-Math-7B -> DeepSeek-R1-Distill-Qwen-1.5B. Both models are sampled at the temperature
+# 0.6 / top-p 0.95 recommended for DeepSeek-R1-Distill models (rollouts, teacher continuations and the teacher's
+# OPD log-probs), instead of the 1.0 / 1.0 of the other recipes.
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - scout
+  - _self_
+
+actor_rollout_ref:
+  model:
+    path: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+  actor:
+    optim:
+      lr: 3e-6
+  rollout:
+    temperature: 0.6
+    top_p: 0.95
+    gpu_memory_utilization: 0.35
+
+distillation:
+  nnodes: 2
+  teacher_models:
+    teacher_model:
+      model_path: Skywork/Skywork-OR1-Math-7B
+
+scout:
+  teacher_lr: 5e-6
+
+trainer:
+  experiment_name: skywork_or1_7b_to_r1_distill_1.5b_math
